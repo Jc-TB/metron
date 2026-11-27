@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es" data-theme="titanio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Metron: regla, cinta métrica, calibre digital, transportador, nivel, brújula, sonómetro y medición por foto.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Metron · Instrumentos de medición</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Íconos SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="1.5"/><path d="M7 6h4M7 10h3M7 14h4M7 18h3"/></symbol>
+      <symbol id="i-tape" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="9" cy="12" r="2.5"/><path d="M9 19h13v-4h-4"/></symbol>
+      <symbol id="i-caliper" viewBox="0 0 24 24"><path d="M3 4h18v4H3z"/><path d="M5 8v12l3-4V8M15 8v10l3 2V8"/><path d="M12 5v2M9 5v1M15 5v1"/></symbol>
+      <symbol id="i-protractor" viewBox="0 0 24 24"><path d="M2 19a10 10 0 0 1 20 0z"/><path d="M12 19 7 11M12 19l6-6"/><circle cx="12" cy="19" r="1"/></symbol>
+      <symbol id="i-level" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="12" cy="12" r="2"/><path d="M8.5 8v8M15.5 8v8"/></symbol>
+      <symbol id="i-incline" viewBox="0 0 24 24"><path d="M3 20h18L3 8z"/><path d="M8 20a5 5 0 0 0-1.5-3.6"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></symbol>
+      <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 14h8v7H8z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <button class="icon-btn" id="btnBack" aria-label="Volver" hidden><svg><use href="#i-back"/></svg></button>
+    <div class="brand" id="brand">
+      <span class="logo" aria-hidden="true"><img src="icons/icon.svg" alt=""></span>
+      <span class="brand-text"><b>METRON</b><small id="viewTitle">Instrumentos de precisión</small></span>
+    </div>
+    <button class="icon-btn" id="btnHistory" aria-label="Historial"><svg><use href="#i-history"/></svg></button>
+    <button class="icon-btn" id="btnSettings" aria-label="Ajustes"><svg><use href="#i-gear"/></svg></button>
+  </header>
+
+  <main id="app">
+    <!-- ================= INICIO ================= -->
+    <section class="view scroll" id="view-home" data-title="Instrumentos de precisión">
+      <div class="hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <p class="eyebrow">Suite de metrología digital</p>
+        <h1>Mide todo.<br><span class="grad">Con precisión.</span></h1>
+        <p class="hero-sub">Regla, cinta, calibre, transportador, nivel, brújula, sonómetro y medición por foto en una sola app, sin anuncios y sin conexión.</p>
+        <button class="calib-chip" id="calibChip" data-go="settings"></button>
+      </div>
+
+      <h2 class="section-h">Longitud</h2>
+      <div class="tool-grid">
+        <button class="tool" data-go="ruler"><svg><use href="#i-ruler"/></svg><b>Regla</b><small>Doble escala cm / pulgadas</small></button>
+        <button class="tool" data-go="tape"><svg><use href="#i-tape"/></svg><b>Cinta métrica</b><small>Mide por tramos, sin límite</small></button>
+        <button class="tool" data-go="caliper"><svg><use href="#i-caliper"/></svg><b>Calibre digital</b><small>Vernier · 0.05 mm</small></button>
+        <button class="tool" data-go="photo"><svg><use href="#i-photo"/></svg><b>Foto‑medida</b><small>Distancias y áreas en fotos</small><i class="badge">NUEVO</i></button>
+      </div>
+
+      <h2 class="section-h">Ángulo y orientación</h2>
+      <div class="tool-grid">
+        <button class="tool" data-go="protractor"><svg><use href="#i-protractor"/></svg><b>Transportador</b><small>180° / 360° con cámara AR</small></button>
+        <button class="tool" data-go="level"><svg><use href="#i-level"/></svg><b>Nivel de burbuja</b><small>Burbuja 2 ejes con alerta</small></button>
+        <button class="tool" data-go="incline"><svg><use href="#i-incline"/></svg><b>Inclinómetro</b><small>Pendiente en ° y %</small></button>
+        <button class="tool" data-go="compass"><svg><use href="#i-compass"/></svg><b>Brújula</b><small>Rumbo y desviación</small></button>
+      </div>
+
+      <h2 class="section-h">Ambiente y cálculo</h2>
+      <div class="tool-grid">
+        <button class="tool" data-go="sound"><svg><use href="#i-sound"/></svg><b>Sonómetro</b><small>Nivel de ruido en dB</small></button>
+        <button class="tool" data-go="calc"><svg><use href="#i-calc"/></svg><b>Calculadora</b><small>Áreas, volúmenes, pintura</small></button>
+        <button class="tool" data-go="convert"><svg><use href="#i-convert"/></svg><b>Conversor</b><small>Longitud, área, volumen…</small></button>
+        <button class="tool" data-go="examples"><svg><use href="#i-book"/></svg><b>Ejemplos</b><small>Objetos reales y guías</small></button>
+      </div>
+      <p class="foot-note">Metron v1.0 · Para mayor exactitud, calibra la pantalla con una tarjeta o moneda.</p>
+    </section>
+
+    <!-- ================= REGLA ================= -->
+    <section class="view tool-view" id="view-ruler" data-title="Regla" hidden>
+      <div class="stage"><canvas id="cvRuler"></canvas>
+        <div class="readout floating" id="rulerReadout"><span class="big">0</span><span class="small"></span></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="rulerLock">Fijar 0</button>
+        <button class="tb" id="rulerFlip">Invertir</button>
+        <button class="tb" id="rulerSnap">Ajuste 1 mm</button>
+        <button class="tb primary" data-save="ruler"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= CINTA ================= -->
+    <section class="view tool-view" id="view-tape" data-title="Cinta métrica" hidden>
+      <div class="stage"><canvas id="cvTape"></canvas>
+        <div class="readout floating" id="tapeReadout"><span class="big">0</span><span class="small"></span></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="tapeAdd">+ Tramo</button>
+        <button class="tb" id="tapeUndo">Deshacer</button>
+        <button class="tb" id="tapeReset">Reiniciar</button>
+        <button class="tb primary" data-save="tape"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= CALIBRE ================= -->
+    <section class="view tool-view" id="view-caliper" data-title="Calibre digital" hidden>
+      <div class="stage"><canvas id="cvCaliper"></canvas>
+        <div class="lcd" id="caliperLcd"><div class="lcd-flags"><span id="lcdHold">HOLD</span><span id="lcdInc">INC</span><span id="lcdUnit">mm</span></div><div class="lcd-num" id="lcdNum">0.00</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="calMinus">−</button>
+        <button class="tb" id="calZero">ZERO</button>
+        <button class="tb" id="calHold">HOLD</button>
+        <button class="tb" id="calUnit">mm/in</button>
+        <button class="tb" id="calPlus">+</button>
+        <button class="tb primary" data-save="caliper"><svg><use href="#i-save"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ================= TRANSPORTADOR ================= -->
+    <section class="view tool-view" id="view-protractor" data-title="Transportador" hidden>
+      <div class="stage"><video id="camVideo" playsinline muted autoplay hidden></video><canvas id="cvProt"></canvas>
+        <div class="readout floating" id="protReadout"><span class="big">0°</span><span class="small"></span></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="protMode">360°</button>
+        <button class="tb" id="protCam">Cámara AR</button>
+        <button class="tb" id="protSnap">Ajuste 1°</button>
+        <button class="tb primary" data-save="protractor"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= NIVEL ================= -->
+    <section class="view tool-view" id="view-level" data-title="Nivel de burbuja" hidden>
+      <div class="stage"><canvas id="cvLevel"></canvas>
+        <div class="sensor-banner" id="levelBanner" hidden></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="levelCal">Calibrar 0</button>
+        <button class="tb" id="levelLock">Bloquear</button>
+        <button class="tb" id="levelReset">Restablecer</button>
+        <button class="tb primary" data-save="level"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= INCLINÓMETRO ================= -->
+    <section class="view tool-view" id="view-incline" data-title="Inclinómetro" hidden>
+      <div class="stage"><canvas id="cvIncline"></canvas>
+        <div class="sensor-banner" id="inclineBanner" hidden></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="incCal">Calibrar 0</button>
+        <button class="tb" id="incLock">Bloquear</button>
+        <button class="tb" id="incReset">Restablecer</button>
+        <button class="tb primary" data-save="incline"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= BRÚJULA ================= -->
+    <section class="view tool-view" id="view-compass" data-title="Brújula" hidden>
+      <div class="stage"><canvas id="cvCompass"></canvas>
+        <div class="sensor-banner" id="compassBanner" hidden></div>
+      </div>
+      <div class="toolbar">
+        <button class="tb" id="compLock">Fijar rumbo</button>
+        <button class="tb" id="compClear">Quitar rumbo</button>
+        <button class="tb primary" data-save="compass"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= SONÓMETRO ================= -->
+    <section class="view tool-view" id="view-sound" data-title="Sonómetro" hidden>
+      <div class="stage"><canvas id="cvSound"></canvas></div>
+      <div class="toolbar">
+        <button class="tb" id="soundToggle">Iniciar</button>
+        <button class="tb" id="soundReset">Reiniciar</button>
+        <button class="tb primary" data-save="sound"><svg><use href="#i-save"/></svg>Guardar</button>
+      </div>
+    </section>
+
+    <!-- ================= FOTO-MEDIDA ================= -->
+    <section class="view tool-view" id="view-photo" data-title="Foto‑medida" hidden>
+      <div class="stage"><canvas id="cvPhoto"></canvas>
+        <div class="photo-empty" id="photoEmpty">
+          <svg><use href="#i-photo"/></svg>
+          <p><b>Mide cualquier cosa desde una foto</b></p>
+          <p>1. Toma una foto que incluya un objeto de tamaño conocido (tarjeta, hoja carta, moneda).<br>2. Traza la <b>referencia</b> sobre ese objeto.<br>3. Traza <b>líneas</b> o <b>áreas</b> y obtén medidas reales.</p>
+          <label class="btn primary">Tomar / elegir foto<input type="file" accept="image/*" capture="environment" id="photoInput" hidden></label>
+          <button class="btn" id="photoDemo">Usar foto de ejemplo</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="seg" id="photoModes">
+          <button class="tb on" data-mode="ref">Referencia</button>
+          <button class="tb" data-mode="line">Línea</button>
+          <button class="tb" data-mode="area">Área</button>
+        </div>
+        <button class="tb" id="photoUndo">↶</button>
+        <label class="tb">Foto<input type="file" accept="image/*" capture="environment" id="photoInput2" hidden></label>
+        <button class="tb primary" data-save="photo"><svg><use href="#i-save"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ================= CALCULADORA ================= -->
+    <section class="view scroll" id="view-calc" data-title="Calculadora geométrica" hidden>
+      <div class="panel">
+        <div class="chips" id="calcShapes"></div>
+        <div class="row"><label>Unidad de entrada
+          <select id="calcUnit"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select></label>
+        </div>
+        <div class="shape-art" id="calcArt"></div>
+        <form id="calcForm" class="form-grid" onsubmit="return false"></form>
+        <div class="results" id="calcResults"></div>
+        <button class="btn" id="calcExample">Cargar ejemplo</button>
+        <button class="btn primary" data-save="calc">Guardar resultado</button>
+      </div>
+    </section>
+
+    <!-- ================= CONVERSOR ================= -->
+    <section class="view scroll" id="view-convert" data-title="Conversor de unidades" hidden>
+      <div class="panel">
+        <div class="chips" id="convCats"></div>
+        <div class="conv-box">
+          <input type="number" id="convIn" value="1" inputmode="decimal" step="any">
+          <select id="convFrom"></select>
+          <button class="icon-btn swap" id="convSwap" aria-label="Intercambiar"><svg><use href="#i-convert"/></svg></button>
+          <select id="convTo"></select>
+          <output id="convOut">—</output>
+        </div>
+        <h3 class="sub-h">Equivalencias</h3>
+        <div class="table" id="convTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= EJEMPLOS ================= -->
+    <section class="view scroll" id="view-examples" data-title="Ejemplos de medición" hidden>
+      <div class="panel">
+        <h3 class="sub-h">Objetos a tamaño real</h3>
+        <p class="muted">Coloca el objeto físico sobre la pantalla: si coincide con el dibujo, tu calibración es correcta.</p>
+        <div class="chips" id="exObjects"></div>
+        <div class="ex-stage"><canvas id="cvExample"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3 class="sub-h">Guías paso a paso</h3>
+        <div class="guides" id="exGuides"></div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIAL ================= -->
+    <section class="view scroll" id="view-history" data-title="Historial" hidden>
+      <div class="panel">
+        <div class="row gap">
+          <button class="btn" id="histExport">Exportar CSV</button>
+          <button class="btn" id="histShare">Compartir</button>
+          <button class="btn danger" id="histClear">Borrar todo</button>
+        </div>
+        <ul class="hist" id="histList"></ul>
+      </div>
+    </section>
+
+    <!-- ================= AJUSTES ================= -->
+    <section class="view scroll" id="view-settings" data-title="Ajustes" hidden>
+      <div class="panel">
+        <h3 class="sub-h">Calibración de pantalla</h3>
+        <p class="muted">Apoya el objeto en la esquina amarilla (arriba a la izquierda) y ajusta con el control hasta que el borde inferior o derecho del dibujo coincida exactamente con el objeto real.</p>
+        <div class="chips" id="calRefs"></div>
+        <div class="cal-stage"><canvas id="cvCalib"></canvas></div>
+        <div class="cal-ctrl">
+          <button class="tb" data-cal="-0.1">−−</button>
+          <button class="tb" data-cal="-0.01">−</button>
+          <input type="range" id="calRange" min="2" max="14" step="0.001">
+          <button class="tb" data-cal="0.01">+</button>
+          <button class="tb" data-cal="0.1">++</button>
+        </div>
+        <div class="row gap">
+          <label>PPI físico <input type="number" id="calPpi" placeholder="p. ej. 460" inputmode="decimal"></label>
+          <button class="btn" id="calPpiApply">Aplicar PPI</button>
+          <button class="btn primary" id="calDone">Listo</button>
+        </div>
+        <p class="muted small" id="calInfo"></p>
+      </div>
+      <div class="panel">
+        <h3 class="sub-h">Preferencias</h3>
+        <div class="row"><span>Sistema de unidades</span>
+          <div class="seg" id="setUnit"><button class="tb" data-v="metric">Métrico</button><button class="tb" data-v="imperial">Imperial</button></div></div>
+        <div class="row"><span>Tema</span><div class="chips" id="setTheme"></div></div>
+        <label class="row switch"><span>Vibración háptica</span><input type="checkbox" id="setHaptics"></label>
+        <label class="row switch"><span>Sonidos de confirmación</span><input type="checkbox" id="setSound"></label>
+        <label class="row"><span>Ajuste del sonómetro (dB)</span><input type="number" id="setSpl" step="1" style="width:6rem"></label>
+        <div class="row gap">
+          <button class="btn" id="btnInstall" hidden>Instalar app</button>
+          <button class="btn danger" id="setReset">Restablecer todo</button>
+        </div>
+      </div>
+      <div class="panel about">
+        <p><b>Metron 1.0</b> — suite de medición. Funciona sin conexión como app instalable (PWA).</p>
+        <p class="muted small">Las mediciones con sensores y micrófono son orientativas y dependen del hardware del dispositivo.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Diálogo de referencia para foto‑medida -->
+  <dialog id="refDialog">
+    <form method="dialog" class="dlg">
+      <h3>Longitud real de la referencia</h3>
+      <div class="chips" id="refPresets"></div>
+      <div class="row gap">
+        <input type="number" id="refValue" step="any" inputmode="decimal" required>
+        <select id="refUnit"><option>mm</option><option selected>cm</option><option>m</option><option>in</option></select>
+      </div>
+      <div class="row gap end">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" value="ok">Aplicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

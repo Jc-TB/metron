@@ -1,0 +1,22 @@
+{
+  "name": "Metron · Instrumentos de medición",
+  "short_name": "Metron",
+  "description": "Regla, cinta métrica, calibre digital, transportador, nivel, inclinómetro, brújula, sonómetro y medición por foto.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "categories": ["utilities", "productivity", "tools"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Regla", "url": "./index.html#ruler" },
+    { "name": "Nivel", "url": "./index.html#level" },
+    { "name": "Foto-medida", "url": "./index.html#photo" }
+  ]
+}
