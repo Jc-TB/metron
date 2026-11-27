@@ -1,6 +1,6 @@
 // Metron · Service Worker (funcionamiento sin conexión)
-const CACHE = 'metron-v1.0.0';
-const ASSETS = ['./', './index.html', './css/app.css', './js/app.js', './manifest.webmanifest', './icons/icon.svg'];
+const CACHE = 'metron-v1.0.1';
+const ASSETS = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

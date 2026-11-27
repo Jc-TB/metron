@@ -39,17 +39,17 @@ Los sensores, la cámara y el micrófono requieren **HTTPS**. Publica la carpeta
 1. Publica la PWA en HTTPS.
 2. Entra a https://www.pwabuilder.com, pega la URL y genera el paquete **Android (TWA)**; obtendrás el `.aab` firmado para subir a Play Console.
 3. Alternativa: envolverla con **Capacitor** (`npx cap add android`) si quieres acceso nativo adicional.
-4. Para Play Store convendrá añadir íconos PNG de 192 y 512 px (exportados desde `icons/icon.svg`).
+4. Para Play Store convendrá añadir íconos PNG de 192 y 512 px (exportados desde `icon.svg`).
 
 ## Estructura
 ```
 Metron/
 ├── index.html            Interfaz y vistas
-├── css/app.css           Estilos y temas
-├── js/app.js             Lógica de todos los instrumentos
+├── app.css               Estilos y temas
+├── app.js                Lógica de todos los instrumentos
 ├── manifest.webmanifest  Configuración de app instalable
 ├── sw.js                 Service worker (modo sin conexión)
-├── icons/icon.svg        Ícono
+├── icon.svg              Ícono
 └── serve.js              Servidor local de pruebas
 ```
 
